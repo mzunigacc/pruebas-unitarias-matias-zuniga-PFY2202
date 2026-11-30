@@ -2,8 +2,11 @@ module.exports = {
   testEnvironment: "jsdom",
 
   transform: {
-    "^.+\\.[jt]sx?$": "babel-jest",
+    "^.+\\.[cm]?[jt]sx?$": "babel-jest",
   },
+
+  // Permite transformar dependencias ESM, incluidas las de MSW.
+  transformIgnorePatterns: [],
 
   setupFilesAfterEnv: [
     "<rootDir>/src/setupTests.cjs",
