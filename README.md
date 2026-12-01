@@ -101,3 +101,95 @@ La publicación se realiza automáticamente mediante GitHub Actions.
 ## Autor
 
 Matías Zúñiga — Desarrollo Frontend II, PFY2202.
+
+---
+
+## Semana 6 - Pruebas unitarias
+
+### Objetivo
+
+Implementar y ejecutar pruebas unitarias y de integración sobre la aplicación
+Rutas del Mundo, utilizando Jest, React Testing Library y Mock Service Worker
+(MSW), con una cobertura superior al 50% en sentencias, funciones y líneas.
+
+### Tecnologías utilizadas
+
+- Jest: ejecución de pruebas y generación de reportes de cobertura.
+- React Testing Library: validación del comportamiento de componentes React.
+- MSW: simulación de respuestas HTTP REST y GraphQL.
+- Apollo Client: ejecución de consultas GraphQL.
+- GitHub Actions: ejecución automatizada de pruebas, lint y build.
+
+### Casos evaluados
+
+| Área | Validaciones |
+|---|---|
+| Utilidades | Formato de valores y fechas |
+| Componentes | Tarjetas, disponibilidad y mensajes de estado |
+| Navegación | Enlaces y encabezados |
+| Hooks | Carga, errores, reintentos y cambios de parámetros |
+| REST | Catálogo, detalle, errores HTTP y respuestas inválidas |
+| GraphQL | Consultas, variables, resultados vacíos y errores |
+| TravelOptions | Presentación de vuelos y hoteles, actualización y simulación de error |
+
+Las pruebas de integración utilizan datos ficticios y respuestas simuladas
+para evitar dependencias de servicios externos.
+
+### Ejecución local
+
+Instalar dependencias:
+
+    npm ci
+
+Ejecutar todas las pruebas:
+
+    npm test
+
+Ejecutar pruebas con cobertura:
+
+    npm run test:coverage
+
+Verificar calidad de código:
+
+    npx oxlint src
+
+Compilar la aplicación:
+
+    npm run build
+
+### Resultados de validación
+
+Última ejecución local validada: 30 de noviembre de 2026.
+
+| Indicador | Resultado |
+|---|---:|
+| Suites aprobadas | 11 de 11 |
+| Pruebas aprobadas | 41 de 41 |
+| Cobertura de sentencias | 75,90% |
+| Cobertura de funciones | 67,56% |
+| Cobertura de líneas | 75,60% |
+| Cobertura de ramas | 56,75% |
+| Build de producción | Exitoso |
+| Oxlint | 0 errores y 0 advertencias |
+
+El requisito mínimo de cobertura del 50% se cumple en las tres
+métricas exigidas: sentencias, funciones y líneas.
+
+### Evidencias y reproducibilidad
+
+El proyecto permite reproducir los resultados mediante los comandos
+anteriores. El reporte HTML se genera en `coverage/index.html`.
+
+El workflow `.github/workflows/tests.yml` ejecuta automáticamente
+las validaciones al publicar cambios en `main` y conserva el reporte
+de cobertura como artefacto de GitHub Actions.
+
+Las pruebas y la configuración se encuentran versionadas junto
+al código fuente, permitiendo su revisión y ejecución independiente.
+
+### Alcance
+
+Las pruebas cubren componentes, hooks y servicios seleccionados de la
+aplicación. No constituyen una prueba exhaustiva de todas las páginas
+ni de todos los navegadores. La cobertura global se calcula sobre los
+archivos incluidos en la configuración de Jest.
